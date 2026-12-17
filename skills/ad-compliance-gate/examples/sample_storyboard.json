@@ -1,0 +1,33 @@
+{
+  "facts": [
+    { "id": "f1", "text": "316 不锈钢保温杯，容量 500ml，净重 2.1 公斤（整箱），领券后到手价 59 元" }
+  ],
+  "shots": [
+    {
+      "seq": 1,
+      "type": "image",
+      "duration": 4.0,
+      "caption": "第一代升级杯盖，最大容量 500ml",
+      "narration": "早上装的热水，第一感觉就是保温很稳。"
+    },
+    {
+      "seq": 2,
+      "type": "image",
+      "duration": 5.0,
+      "caption": "全网最便宜 限时特价 39 元",
+      "narration": "今天限时特价只要 39 元带回家！"
+    },
+    {
+      "seq": 3,
+      "type": "priceCard",
+      "duration": 4.0,
+      "caption": "到手价 59 元",
+      "narration": "现在下单 59 元直接包邮。",
+      "params": {
+        "items": [
+          { "name": "316 不锈钢保温杯", "price": 59 }
+        ]
+      }
+    }
+  ]
+}

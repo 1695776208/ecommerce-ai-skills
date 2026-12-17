@@ -1,0 +1,15 @@
+{
+  "name": "ecommerce-ai-skills",
+  "displayName": "E-Commerce AI Skills",
+  "version": "1.0.0",
+  "description": "Deterministic Python-backed AI Skills for e-commerce operations: customer review cleaning & risk/opportunity briefings, plus China Advertising Law & price-fact compliance gating.",
+  "author": {
+    "name": "Yuhang Liu"
+  },
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "帮我分析这份商品评论表，输出带原话溯源的舆情风险与商机简报",
+    "帮我用广告法合规门禁检查这段带货文案和分镜脚本有没有违禁词或价格造假",
+    "对比这份竞品评论里的核心差评痛点，列出可执行的产品改进建议"
+  ]
+}

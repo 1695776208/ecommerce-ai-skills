@@ -1,0 +1,17 @@
+{
+  "name": "ecommerce-ai-skills",
+  "version": "1.0.0",
+  "description": "Deterministic Python-backed AI Skills for e-commerce review intelligence briefings and Advertising Law / price-fact compliance gating.",
+  "author": {
+    "name": "Yuhang Liu"
+  },
+  "license": "MIT",
+  "keywords": [
+    "ecommerce",
+    "agent-skills",
+    "opinion-analysis",
+    "compliance-gate",
+    "china-ad-law",
+    "rag"
+  ]
+}

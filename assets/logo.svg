@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E3A5F" />
+      <stop offset="100%" stop-color="#0F766E" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#34D399" />
+    </linearGradient>
+  </defs>
+  <!-- 10% safe padding baked in (26px margin on 256px canvas) -->
+  <rect x="26" y="26" width="204" height="204" rx="44" fill="url(#bg)" />
+  <!-- Shield + Brief Chart Motif -->
+  <path d="M128 58 L184 80 V126 C184 162 160 190 128 202 C96 190 72 162 72 126 V80 Z"
+        fill="none" stroke="url(#accent)" stroke-width="11" stroke-linejoin="round" />
+  <!-- Data bars inside shield -->
+  <rect x="96" y="132" width="14" height="32" rx="4" fill="#FFFFFF" />
+  <rect x="121" y="114" width="14" height="50" rx="4" fill="#38BDF8" />
+  <rect x="146" y="96" width="14" height="68" rx="4" fill="#34D399" />
+  <!-- Checkmark spark at top -->
+  <circle cx="153" cy="84" r="6" fill="#FDE047" />
+</svg>

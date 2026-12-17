@@ -1,0 +1,13 @@
+{
+  "name": "ecommerce-ai-skills-marketplace",
+  "owner": {
+    "name": "Yuhang Liu"
+  },
+  "plugins": [
+    {
+      "name": "ecommerce-ai-skills",
+      "source": "./",
+      "description": "E-commerce review cleaning & risk/opportunity briefing skill + Advertising Law & price-fact compliance gate skill."
+    }
+  ]
+}
