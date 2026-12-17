@@ -120,7 +120,3 @@ npx skills add <你的用户名>/ecommerce-ai-skills
 ```
 
 ---
-
-## License
-
-[MIT](./LICENSE)
