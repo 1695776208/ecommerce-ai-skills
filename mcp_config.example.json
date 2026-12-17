@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "ecommerce-ai-skills": {
+      "command": "python",
+      "args": [
+        "-B",
+        "/absolute/path/to/ecommerce-ai-skills/mcp_server.py",
+        "--transport",
+        "stdio"
+      ]
+    }
+  }
+}

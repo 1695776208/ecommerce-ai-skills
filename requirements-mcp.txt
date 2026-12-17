@@ -1,0 +1,4 @@
+# Optional: enables official FastMCP / streamable-http / SSE transports and .xlsx parsing.
+# Note: mcp_server.py and both skill CLI scripts also work with zero third-party packages.
+mcp>=1.2.0
+openpyxl>=3.1.0

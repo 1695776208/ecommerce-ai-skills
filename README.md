@@ -31,10 +31,16 @@
 ```text
 ecommerce-ai-skills/
 ├── plugin.json                                     # Antigravity / 通用插件清单
+├── mcp_server.py                                   # MCP Server（stdio / HTTP 服务化双模式）
+├── mcp_config.example.json                         # MCP 客户端/连接器配置示例
+├── requirements-mcp.txt                            # 可选依赖（mcp>=1.2.0, openpyxl）
+├── Dockerfile                                      # MCP 服务化容器部署文件
 ├── .claude-plugin/
 │   ├── plugin.json                                 # Claude Code 插件清单
 │   └── marketplace.json                            # Claude Code 个人市场索引
 ├── assets/logo.svg                                 # 256×256 SVG 图标
+├── examples/
+│   └── mcp_client_demo.py                          # MCP Client 全链路演示（握手/发现/调用/容错）
 ├── skills/
 │   ├── ecommerce-opinion-brief/
 │   │   ├── SKILL.md                                # Skill 触发与执行规范
@@ -47,7 +53,8 @@ ecommerce-ai-skills/
 │       ├── references/rules-guide.md               # 规则说明与改写对照
 │       └── examples/                               # 示例文案与分镜 JSON
 └── tests/
-    └── test_skills.py                              # 自动化回归测试套件
+    ├── test_skills.py                              # Skill CLI 回归测试
+    └── test_mcp.py                                 # MCP 服务端/客户端全链路测试
 ```
 
 ---
@@ -83,6 +90,46 @@ python skills/ad-compliance-gate/scripts/check_compliance.py \
 ### 运行自动化回归测试
 ```bash
 python -m unittest discover -s tests -v
+```
+
+---
+
+## MCP Server & Client 服务化使用（工具注册 / 发现 / 调度 / 容错）
+
+除了作为 `SKILL.md` 插件使用，本项目还通过 [mcp_server.py](./mcp_server.py) 将上述能力封装为符合 **MCP（Model Context Protocol）** 规范的标准化服务端：
+- 已安装官方 `mcp>=1.2.0` SDK 时自动启用 `FastMCP`（支持 `stdio`、`streamable-http`、`sse`）；
+- 未安装额外包时自动启用内置零依赖 JSON-RPC 2.0 运行时，开箱即可本地联调与跑回归测试。
+
+### 暴露的 MCP 工具与资源
+- **Tools**: `analyze_customer_reviews`、`audit_ad_copy`、`audit_video_storyboard`
+- **Resources**: `skill://ecommerce-opinion-brief/template`、`skill://ad-compliance-gate/rules-guide`
+
+### 1. 运行 MCP 客户端全链路演示（握手 → 工具发现 → 调度 → 容错）
+```bash
+python examples/mcp_client_demo.py
+```
+
+### 2. 以本地 `stdio` 模式接入 WorkBuddy「连接器」/ Antigravity / Cursor / Claude
+参考 [mcp_config.example.json](./mcp_config.example.json)，将 `mcp_server.py` 替换为本机绝对路径即可：
+```json
+{
+  "mcpServers": {
+    "ecommerce-ai-skills": {
+      "command": "python",
+      "args": ["-B", "D:/个人简历/ecommerce-ai-skills/mcp_server.py", "--transport", "stdio"]
+    }
+  }
+}
+```
+
+### 3. 以 HTTP 服务化与 Docker 容器方式部署
+```bash
+# 本地启动 HTTP MCP 服务（内置 /healthz 健康检查与 /mcp JSON-RPC 端点）
+python mcp_server.py --transport http --host 0.0.0.0 --port 8000
+
+# 或使用 Docker 构建镜像运行
+docker build -t ecommerce-mcp-server .
+docker run -d -p 8000:8000 ecommerce-mcp-server
 ```
 
 ---
